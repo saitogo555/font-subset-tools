@@ -1,75 +1,47 @@
-# React + TypeScript + Vite
+# Font Subset Tools
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ブラウザ上で完結するフォントサブセットツールです。  
+サーバーへのアップロードは不要で、すべての処理がクライアントサイドで行われます。
 
-Currently, two official plugins are available:
+**👉 [Font Subset Tools を使う](https://saitogo555.github.io/font-subset-tools/)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 機能
 
-## React Compiler
+- **フォントのサブセット化** — フォントファイルから必要な文字だけを抽出し、ファイルサイズを大幅に削減
+- **複数の入力フォーマット対応** — TTF・OTF・WOFF・WOFF2 形式に対応
+- **複数の出力フォーマット対応** — TTF / WOFF / WOFF2 形式で出力可能
+- **豊富なプリセット文字セット**
+  - 日本語：ひらがな、カタカナ、半角カナ、常用漢字、JIS第一水準、JIS第二水準
+  - ラテン文字：英小文字、英大文字、数字、ASCII記号、全角英数
+  - 記号・その他：全角記号、CJK句読点、罫線、ギリシャ文字、キリル文字、矢印、数学記号
+- **カスタム文字入力** — プリセット以外の任意の文字を追加指定可能
+- **完全クライアントサイド処理** — サーバーへのファイル送信なし、プライバシー安全
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## 技術スタック
 
-Note: This will impact Vite dev & build performances.
+- [React](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [opentype.js](https://opentype.js.org/) — フォントの解析・サブセット化
+- [wawoff2](https://github.com/nicolo-ribaudo/nicolo-nicolo-nicolo-nicolo-nicolo-nicolo-wawoff2) — WOFF2 圧縮・展開 (WebAssembly)
 
-## Expanding the ESLint configuration
+## 開発
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+# 依存パッケージのインストール
+bun install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# 開発サーバーの起動
+bun run dev
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+# プロダクションビルド
+bun run build
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# ビルド結果のプレビュー
+bun run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## ライセンス
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+MIT
